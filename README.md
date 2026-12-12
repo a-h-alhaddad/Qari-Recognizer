@@ -199,7 +199,7 @@ This project demonstrates practical experience in:
 
 ### Voice Recording
 
-![Voice Recording](Result.png)
+![Voice Recording](Result.jpeg)
 
 
 
