@@ -1,66 +1,208 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎙️ Qari Recognizer
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**An AI-powered web application that identifies Quran reciters through voice recognition.**
 
-## About Laravel
+Qari Recognizer is a web application built with Laravel and Python that uses Deep Learning and audio feature extraction to identify Quran reciters based on their voice recordings.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Users can record audio directly through their browser or upload audio and video files. The application processes the audio and predicts which of the five supported Quran reciters it most closely matches.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ✨ Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Voice Recording:** Record audio directly through the browser.
+- **Audio Upload:** Upload audio files for analysis.
+- **Video Upload:** Extract audio from supported video files.
+- **Audio Preprocessing:** Convert audio files into a standardized WAV format.
+- **AI Voice Classification:** Predict the reciter using a trained Deep Learning model.
+- **Web Integration:** Display prediction results through a Laravel interface.
 
-## Learning Laravel
+## 🧠 AI & Machine Learning
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+The AI component is developed using Python and TensorFlow.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+The prediction pipeline consists of:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. **Audio Preprocessing:** FFmpeg converts uploaded files into WAV format with a mono channel and a 16 kHz sample rate.
+2. **Feature Extraction:** Librosa extracts Mel-Frequency Cepstral Coefficients (MFCCs) from the audio.
+3. **Model Prediction:** A trained TensorFlow neural network analyzes the extracted features.
+4. **Classification:** The model predicts one of five supported reciter classes.
 
-## Laravel Sponsors
+### Supported Reciters
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+- Yasser Al-Dosari
+- Maher Al-Muaiqly
+- Bandar Baleelah
+- Fares Abbad
+- Mishary Alafasy
 
-### Premium Partners
+## 🛠️ Technologies Used
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+| Technology | Purpose |
+|---|---|
+| Laravel & PHP | Web application and backend |
+| Python | AI processing and prediction |
+| TensorFlow | Deep Learning model |
+| Librosa | Audio processing and MFCC extraction |
+| NumPy | Numerical operations |
+| FFmpeg | Audio conversion and preprocessing |
+| HTML, CSS, JavaScript | Frontend interface |
+| Bootstrap | Responsive UI |
 
-## Contributing
+## 🏗️ System Architecture
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```text
+User
+  |
+  v
+Laravel Web Application
+  |
+  v
+Audio Upload / Recording
+  |
+  v
+FFmpeg
+(Audio Conversion)
+  |
+  v
+Python Prediction Script
+  |
+  v
+Librosa
+(MFCC Feature Extraction)
+  |
+  v
+TensorFlow Model
+  |
+  v
+Predicted Reciter
+  |
+  v
+Laravel Displays Result
+```
 
-## Code of Conduct
+## 📁 Project Structure
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```text
+qari-recognizer/
+│
+├── app/
+│   └── Http/
+│       └── Controllers/
+│
+├── public/
+│   └── uploads/
+│
+├── resources/
+│   └── views/
+│
+├── routes/
+│
+├── qari_ai/
+│   ├── predict_qari.py
+│   ├── model.h5
+│   └── label_encoder_classes.npy
+│
+├── README.md
+└── ...
+```
 
-## Security Vulnerabilities
+## ⚙️ Requirements
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Before running the project, make sure you have installed:
 
-## License
+- PHP
+- Composer
+- Laravel dependencies
+- Python 3.10
+- TensorFlow
+- Librosa
+- NumPy
+- FFmpeg
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 🚀 Installation & Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/a-h-alhaddad/Qari-Recognizer.git
+cd Qari-Recognizer
+```
+
+### 2. Install Laravel dependencies
+
+```bash
+composer install
+```
+
+### 3. Configure environment
+
+```bash
+copy .env.example .env
+php artisan key:generate
+```
+
+Configure your database settings in the `.env` file if required.
+
+### 4. Install Python dependencies
+
+```bash
+pip install tensorflow==2.13.0 librosa numpy
+```
+
+### 5. Configure Python and FFmpeg paths
+
+Update the Python interpreter and FFmpeg executable paths in the Laravel controller to match your local environment.
+
+### 6. Run the application
+
+```bash
+php artisan serve
+```
+
+Open your browser:
+
+```text
+http://127.0.0.1:8000
+```
+
+## 🔬 Model Evaluation
+
+The model is trained to classify audio into five predefined reciter categories.
+
+For reliable performance evaluation, testing should use independent recordings that were not included in the training dataset.
+
+Useful evaluation metrics include:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion Matrix
+
+## 🎯 Project Goals
+
+This project demonstrates practical experience in:
+
+- Audio signal processing.
+- Feature extraction using MFCC.
+- Deep Learning and audio classification.
+- Training and integrating machine learning models.
+- Connecting Python AI scripts with Laravel applications.
+- Building end-to-end AI-powered web applications.
+
+---
+
+## 📸 Screenshots
+
+### Application Interface
+
+![Qari Recognizer Home](Home.jpeg)
+
+### Voice Recording
+
+![Voice Recording](Result.png)
+
+
+
+---
+
+**Qari Recognizer** — Bridging Artificial Intelligence and Quranic Audio Recognition.
